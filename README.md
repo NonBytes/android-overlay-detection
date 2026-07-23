@@ -4,6 +4,24 @@
 
 A set of techniques to protect against overlays on Android.
 
+## 🆕 What's different in this fork
+
+This fork turns the original demo into a pentest tool for checking whether
+third-party apps (e.g. banking apps) properly defend against tap-jacking, plus
+a friendlier reference example for developers:
+
+* **Modernized UI** — Material theming, card-based layout, rounded buttons, light/dark support
+* **Thai/English localization** — in-app flag toggle (🇹🇭/🇬🇧), no need to change the device's system language
+* **Full-screen, click-through test overlay** — covers the whole screen instead of a small fixed box, so it can sit over any target app's UI regardless of layout
+* **Floating overlay controls** — hide/show and close buttons on the overlay itself, usable while inside another app, without switching back
+* **Test log** — timestamped log of overlay toggles and detected touch events, with share/clear actions, for pentest report write-ups
+* **A 6th protection example** — container/root-level `dispatchTouchEvent()` override that protects every child view with one override, instead of repeating `filterTouchesWhenObscured` per button
+* **Per-button captions** — explain exactly what each protection method covers (notably: `filterTouchesWhenObscured` alone only blocks *full* obscuring, not partial)
+* **Tap-registered feedback** — every button now confirms whether a tap got through or was silently blocked
+* New app icon
+
+> **Note:** Self-testing this app's own overlay against its own buttons will never show a "blocked" result — Android only sets the obscured-touch flags for overlays from a *different* app (UID). This matches the intended real-world use: overlaying this app on top of a genuinely different target app.
+
 ## 📱What is an overlay attack?
 
 <p>
