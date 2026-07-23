@@ -2,4 +2,54 @@
     <string name="app_name">ResearchOverlay</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Header -->
+    <string name="header_title">Tap-jacking Test Lab</string>
+    <string name="header_subtitle">See how apps detect and block invisible overlay attacks</string>
+    <string name="cd_switch_language">Switch language</string>
+    <string name="cd_toggle_overlay_visibility">Hide/show overlay</string>
+    <string name="cd_close_overlay">Close overlay</string>
+    <string name="warning_banner_text">Turn on the test overlay below, then tap any button here to see how a tap-jacking attack works</string>
+
+    <!-- Section 1: overlay controls -->
+    <string name="section_controls">STEP 1 · SHOW THE TEST OVERLAY</string>
+    <string name="btn_toggle_overlay">Show / Hide Test Overlay</string>
+    <string name="btn_hide_overlays">Block Other Apps\' Overlays (Android 12+)</string>
+    <string name="status_placeholder">Status will appear here</string>
+    <string name="btn_view_log">View Test Log</string>
+    <string name="log_dialog_title">Test Log</string>
+    <string name="log_empty">No log entries yet</string>
+    <string name="log_share_title">Share test log</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_clear_log">Clear</string>
+    <string name="btn_close">Close</string>
+    <string name="log_cleared">Log cleared</string>
+
+    <!-- Section 2: protection & detection tests -->
+    <string name="section_tests">STEP 2 · TRY EACH PROTECTION METHOD</string>
+    <string name="secure_button_label">Custom-Code Protection</string>
+    <string name="secure_filter_button_label">Filter Touches (Set in Code)</string>
+    <string name="xml_obscure_button_label">Filter Touches (Set in Layout)</string>
+    <string name="obscure_button_label">Detect Full Overlay Cover</string>
+    <string name="partial_obscure_button_label">Detect Partial Overlay Cover</string>
+
+    <string name="caption_secure_button">Custom onFilterTouchEventForSecurity() checks BOTH full and partial obscuring — the most complete protection</string>
+    <string name="caption_secure_filter_button">Android\'s built-in protection. Blocks touches only when the screen is fully obscured — not partial overlays</string>
+    <string name="caption_xml_obscure_button">Same protection as above, just declared in the layout XML instead of code</string>
+    <string name="caption_obscure_button">Manually detects full obscuring only, for demonstration</string>
+    <string name="caption_partial_obscure_button">Manually detects partial obscuring only, for demonstration</string>
+
+    <string name="container_protected_button_label">Whole-Container Protection (1 Override)</string>
+    <string name="caption_container_protected_button">One dispatchTouchEvent() override on the parent container protects every child inside it — no need to repeat filterTouchesWhenObscured() on each button</string>
+
+    <!-- Status messages -->
+    <string name="status_obscured_detected">Blocked! A hidden overlay fully covered this button (flags: %1$d)</string>
+    <string name="status_partial_obscured_detected">Blocked! A hidden overlay partially covered this button (flags: %1$d)</string>
+    <string name="status_hiding_overlays">Now hiding other apps\' overlays</string>
+    <string name="status_showing_overlays">Now showing other apps\' overlays</string>
+    <string name="status_api_unsupported">This feature needs Android 12 (API 31) or higher</string>
+    <string name="status_tap_registered">%1$s: Tap registered — not blocked</string>
+
+    <!-- Overlay test popup -->
+    <string name="overlay_test_text">Test Overlay\n\nTap here to simulate a full overlay attack\n\nTap just outside to simulate a partial one</string>
 </resources>

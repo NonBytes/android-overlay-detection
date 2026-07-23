@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">ResearchOverlay</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- ส่วนหัว -->
+    <string name="header_title">ทดสอบ Tap-jacking</string>
+    <string name="header_subtitle">ดูวิธีที่แอปตรวจจับและป้องกันการโจมตีด้วยโอเวอร์เลย์ที่มองไม่เห็น</string>
+    <string name="cd_switch_language">เปลี่ยนภาษา</string>
+    <string name="cd_toggle_overlay_visibility">ซ่อน/แสดง overlay</string>
+    <string name="cd_close_overlay">ปิด overlay</string>
+    <string name="warning_banner_text">เปิดโอเวอร์เลย์ทดสอบด้านล่างก่อน แล้วลองแตะปุ่มต่าง ๆ ด้านล่างนี้ เพื่อดูวิธีการโจมตีแบบ Tap-jacking</string>
+
+    <!-- ส่วนที่ 1: ควบคุมโอเวอร์เลย์ -->
+    <string name="section_controls">ขั้นตอนที่ 1 · แสดงโอเวอร์เลย์ทดสอบ</string>
+    <string name="btn_toggle_overlay">แสดง / ซ่อน โอเวอร์เลย์ทดสอบ</string>
+    <string name="btn_hide_overlays">บล็อกโอเวอร์เลย์จากแอปอื่น (Android 12 ขึ้นไป)</string>
+    <string name="status_placeholder">สถานะจะแสดงที่นี่</string>
+    <string name="btn_view_log">ดู Log การทดสอบ</string>
+    <string name="log_dialog_title">บันทึกการทดสอบ</string>
+    <string name="log_empty">ยังไม่มีบันทึก</string>
+    <string name="log_share_title">แชร์บันทึกการทดสอบ</string>
+    <string name="btn_share">แชร์</string>
+    <string name="btn_clear_log">ล้าง</string>
+    <string name="btn_close">ปิด</string>
+    <string name="log_cleared">ล้าง log แล้ว</string>
+
+    <!-- ส่วนที่ 2: ทดสอบวิธีป้องกันและตรวจจับ -->
+    <string name="section_tests">ขั้นตอนที่ 2 · ลองวิธีป้องกันแต่ละแบบ</string>
+    <string name="secure_button_label">ป้องกันด้วยโค้ดกำหนดเอง</string>
+    <string name="secure_filter_button_label">กรองการแตะ (ตั้งค่าในโค้ด)</string>
+    <string name="xml_obscure_button_label">กรองการแตะ (ตั้งค่าใน Layout)</string>
+    <string name="obscure_button_label">ตรวจจับการถูกบังทั้งหมด</string>
+    <string name="partial_obscure_button_label">ตรวจจับการถูกบังบางส่วน</string>
+
+    <string name="caption_secure_button">โค้ดกำหนดเอง (onFilterTouchEventForSecurity) เช็คทั้งบังเต็มจอและบังบางส่วน — ป้องกันครบที่สุด</string>
+    <string name="caption_secure_filter_button">การป้องกันในตัวของ Android บล็อกการแตะเฉพาะตอนจอถูกบัง \"ทั้งหมด\" เท่านั้น ไม่ครอบคลุมบังบางส่วน</string>
+    <string name="caption_xml_obscure_button">ป้องกันแบบเดียวกับข้างบน แค่ตั้งค่าผ่าน layout XML แทนโค้ด</string>
+    <string name="caption_obscure_button">ตรวจจับเฉพาะกรณีบังเต็มจอ (ตัวอย่างสาธิต)</string>
+    <string name="caption_partial_obscure_button">ตรวจจับเฉพาะกรณีบังบางส่วน (ตัวอย่างสาธิต)</string>
+
+    <string name="container_protected_button_label">ป้องกันทั้งคอนเทนเนอร์ (Override เดียว)</string>
+    <string name="caption_container_protected_button">Override dispatchTouchEvent() ที่ container แม่เพียงจุดเดียว ป้องกันปุ่มลูกทุกตัวข้างในได้หมด ไม่ต้องเซ็ต filterTouchesWhenObscured() ทีละปุ่ม</string>
+
+    <!-- ข้อความสถานะ -->
+    <string name="status_obscured_detected">บล็อกแล้ว! มีโอเวอร์เลย์บังปุ่มนี้ทั้งหมด (flags: %1$d)</string>
+    <string name="status_partial_obscured_detected">บล็อกแล้ว! มีโอเวอร์เลย์บังปุ่มนี้บางส่วน (flags: %1$d)</string>
+    <string name="status_hiding_overlays">กำลังซ่อนโอเวอร์เลย์จากแอปอื่น</string>
+    <string name="status_showing_overlays">กำลังแสดงโอเวอร์เลย์จากแอปอื่น</string>
+    <string name="status_api_unsupported">ฟีเจอร์นี้ใช้ได้ตั้งแต่ Android 12 (API 31) ขึ้นไป</string>
+    <string name="status_tap_registered">%1$s: การแตะสำเร็จ — ไม่ถูกบล็อก</string>
+
+    <!-- ป๊อปอัปโอเวอร์เลย์ทดสอบ -->
+    <string name="overlay_test_text">โอเวอร์เลย์ทดสอบ\n\nแตะตรงนี้เพื่อจำลองการถูกบังทั้งหมด\n\nแตะข้าง ๆ เพื่อจำลองการถูกบังบางส่วน</string>
+</resources>
