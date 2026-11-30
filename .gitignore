@@ -47,3 +47,7 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Audit reports
+bot_compliance_*.md
+report.md
