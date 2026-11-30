@@ -55,10 +55,10 @@ This repository serves as:
 
 ### 🔍 Automated Compliance Suite (Bank of Thailand BOT1 – BOT12)
 
-> 🚧 **Work in Progress (อยู่ในระหว่างการพัฒนา)**  
-> ชุดสคริปต์ตรวจสอบความปลอดภัยตามเกณฑ์ของธนาคารแห่งประเทศไทย (BOT1 – BOT12) กำลังอยู่ในช่วงพัฒนาและปรับปรุงเพิ่มเติม สามารถดูรายละเอียดข้อกำหนดและแนวทางการทดสอบฉบับเต็มได้ที่ [SECURITY.md](SECURITY.md)
+> 🚧 **Work in Progress**  
+> The automated compliance suite for Bank of Thailand mobile banking security guidelines (BOT1 – BOT12) is currently under active development and testing. For the full regulatory specifications and manual testing methodologies, refer to [SECURITY.md](SECURITY.md).
 
-Under [`scripts/`](scripts/), the suite provides automated ADB-based security audit helper tools designed according to Bank of Thailand (BOT) regulatory guidelines (ประกาศ ธปท. ข้อ 5.3.1 - 5.3.2):
+Under [`scripts/`](scripts/), the suite provides automated ADB-based security audit helper tools designed according to Bank of Thailand (BOT) regulatory guidelines:
 
 ```
 scripts/
@@ -89,8 +89,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 To allow the test overlay to appear over other applications:
 1. Open the **Tap-jacking Test Lab** app on the device.
-2. Tap **"Show / Hide Test Overlay"** (แสดง / ซ่อน โอเวอร์เลย์ทดสอบ).
-3. Android will prompt to grant **"Display over other apps"** (วาดทับแอปอื่น). Toggle permission to **Allow**.
+2. Tap **"Show / Hide Test Overlay"**.
+3. Android will prompt to grant **"Display over other apps"**. Toggle the permission to **Allow**.
 
 ---
 
