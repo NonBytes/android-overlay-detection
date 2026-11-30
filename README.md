@@ -55,30 +55,16 @@ This repository serves as:
 
 ### 🔍 Automated Compliance Suite (Bank of Thailand BOT1 – BOT12)
 
-Under [`scripts/`](scripts/), the suite provides comprehensive, automated ADB-based security audit tools designed according to Bank of Thailand (BOT) regulatory guidelines (ประกาศ ธปท. ข้อ 5.3.1 - 5.3.2):
+> 🚧 **Work in Progress (อยู่ในระหว่างการพัฒนา)**  
+> ชุดสคริปต์ตรวจสอบความปลอดภัยตามเกณฑ์ของธนาคารแห่งประเทศไทย (BOT1 – BOT12) กำลังอยู่ในช่วงพัฒนาและปรับปรุงเพิ่มเติม สามารถดูรายละเอียดข้อกำหนดและแนวทางการทดสอบฉบับเต็มได้ที่ [SECURITY.md](SECURITY.md)
+
+Under [`scripts/`](scripts/), the suite provides automated ADB-based security audit helper tools designed according to Bank of Thailand (BOT) regulatory guidelines (ประกาศ ธปท. ข้อ 5.3.1 - 5.3.2):
 
 ```
 scripts/
 ├── audit_bot_master.py       # Master audit suite for BOT1 - BOT12 (Single/Dual-device & Concurrent tests)
 └── audit_bot_data_channel.py  # Focused scanner for Data & Channel Security (BOT2, BOT3, BOT4, BOT5)
 ```
-
-#### Coverage Matrix:
-
-| ID | Requirement | Automated Check by Suite |
-| :--- | :--- | :--- |
-| **BOT1** | Face Comparison & Liveness (PAD) | Manual Test Guidance & Virtual Cam hook detection |
-| **BOT2** | Local Storage Encryption & No Plaintext PII | Scans SQLite headers (`SQLCipher`), SharedPreferences regex for Thai National ID & Card PAN |
-| **BOT3** | Sensitive Info Masking & App Blurring | Audits WindowManager flags for `FLAG_SECURE` and `setHideOverlayWindows` |
-| **BOT4** | Certificate Pinning & Protocol Security | Checks `usesCleartextTraffic=false`, Network Security Config, and OkHttp `CertificatePinner` in DEX |
-| **BOT5** | Least Privilege Application Permissions | Flags high-risk permissions (`READ_SMS`, `RECEIVE_SMS`, `CALL_LOG`, `SYSTEM_ALERT_WINDOW`, `STORAGE`) |
-| **BOT6** | Version Control & Force Update | Inspects `versionCode`, `versionName`, and API update enforcement |
-| **BOT7** | Anti-Tampering & Application Integrity | Detects Play Integrity API / SafetyNet in DEX and verifies Release Keystore signature |
-| **BOT8** | Session Management & Anti-Hijacking | Automated dual-device concurrent session conflict testing |
-| **BOT9** | Source Code Obfuscation (R8/DexGuard) | Verifies `debuggable=false` and computes class/method obfuscation entropy |
-| **BOT10** | Root & Jailbreak Detection | Inspects DEX code for `/system/bin/su`, `magisk`, and root detection routines |
-| **BOT11** | Accessibility, Remote Control & Overlays | Inspects `getEnabledAccessibilityServiceList` and audits active accessibility services |
-| **BOT12** | Outdated OS Baseline (TB-CERT Standards) | Validates `minSdkVersion` compliance against TB-CERT threshold (>= API 28 / Android 9) |
 
 ---
 
